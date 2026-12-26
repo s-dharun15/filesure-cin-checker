@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CIN & LLPIN Checker — Corporate Registry Validator
 
-## Getting Started
+**Live Demo:** [PASTE_YOUR_VERCEL_LIVE_URL_HERE](PASTE_YOUR_VERCEL_LIVE_URL_HERE)
 
-First, run the development server:
+A fast, high-contrast bulk validator and decoder for Indian **Corporate Identity Numbers (CIN)** and **Limited Liability Partnership Identification Numbers (LLPIN)**, built for Chartered Accountants (CAs), corporate lawyers, and business owners.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+> *Concept tool built for the FileSure hiring brief.*
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Performance & Quality Benchmarks (Google Lighthouse)
+- **Performance:** `100 / 100`
+- **Accessibility:** `100 / 100`
+- **Best Practices:** `100 / 100`
+- **SEO:** `100 / 100`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## Tech Stack
+- **Framework:** Next.js (App Router) + React + TypeScript
+- **Styling:** Tailwind CSS (high-contrast accessible palette, responsive mobile & desktop grid)
+- **Icons:** Lucide React + custom inline SVG brand mark
+- **Deployment:** Vercel
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## What It Validates & Decodes
+- **21-Character CIN (`L/U` + `5-digit NIC` + `2-letter State` + `4-digit Year` + `3-letter Class` + `6-digit ROC Reg No.`)**
+  - **Entity Type:** Company (`CIN`) vs. LLP (`LLPIN`)
+  - **Listing Status:** Listed (`L`) vs. Unlisted (`U`)
+  - **State / ROC Jurisdiction:** Full Indian state/UT name mapped from official MCA codes (including `TG`/`TS`, `OR`/`OD`, `UT`/`UK`/`UR`, and UTs)
+  - **Year of Incorporation:** Validated against historical bounds (1850–present; rejects future years)
+  - **Company Category:** `PLC`, `PTC`, `OPC`, `GOI`, `SGC`, `NPL`, `GAP`, `GAT`, `ULT`, `ULL`, `FTC`
+  - **NIC Industry Division & ROC Registration Number**
+- **7-Character LLPIN (`AAA-1234`)**
+  - Validates 3-letter prefix + hyphen + 4-digit sequence and catches missing-hyphen typos (`AAA1234`).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## Edge Cases & UX Safeguards
+- **Zero-Instruction Onboarding:** Clean empty state with a 1-click **Try Sample Batch** button and `.csv` / `.txt` file upload.
+- **Pinpointed Error Reasons:** Clearly explains *why* an entry failed (length mismatch, unknown state code, future incorporation year, invalid listing status, or malformed LLPIN) and labels incomplete inputs as `Unknown Format` without cluttering the UI with blank dashes.
+- **Input Normalization & Duplicate Detection:** Auto-trims and uppercases lowercase inputs while flagging normalized and duplicate rows.
+- **Large Batch Performance & CSV Export:** Caps initial DOM rendering at 100 cards with instant summary stats, status filters (`All` / `Valid` / `Invalid`), live search, and 1-click **Export CSV** for Excel/CA audit workflows.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## AI Chat Logs
+Raw, unedited AI session exports used while building and refining this project are stored in [`/ai-chats`](./ai-chats).
