@@ -1,6 +1,7 @@
 # CIN & LLPIN Checker — Corporate Registry Validator
 
-**Live Demo:** [PASTE_YOUR_VERCEL_LIVE_URL_HERE](PASTE_YOUR_VERCEL_LIVE_URL_HERE)
+**Live Demo:** [https://filesure-cin-checker-pi.vercel.app](https://filesure-cin-checker-pi.vercel.app)
+
 
 A fast, high-contrast bulk validator and decoder for Indian **Corporate Identity Numbers (CIN)** and **Limited Liability Partnership Identification Numbers (LLPIN)**, built for Chartered Accountants (CAs), corporate lawyers, and business owners.
 
