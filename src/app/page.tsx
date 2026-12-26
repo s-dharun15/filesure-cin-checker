@@ -112,12 +112,47 @@ export default function CinCheckerPage() {
     const reader = new FileReader();
     reader.onload = (ev) => {
       const content = String(ev.target?.result || '');
-      const cleaned = content
+      const rawRows = content
         .split(/\r?\n/)
-        .map((row) => row.split(',')[0]?.trim())
+        .map((line) => line.trim())
+        .filter(Boolean);
+
+      if (rawRows.length === 0) return;
+
+      const splitCells = (row: string) =>
+        row.split(',').map((cell) => cell.trim().replace(/^["']+|["']+$/g, '').trim());
+
+      const firstRowCells = splitCells(rawRows[0]);
+      const headerNames = ['cin', 'llpin', 'input', 'normalized', 'identifier', 'company_cin'];
+      const matchedHeaderIdx = firstRowCells.findIndex((cell) =>
+        headerNames.includes(cell.toLowerCase())
+      );
+
+      let targetColIndex = 0;
+      let startRow = 0;
+
+      if (matchedHeaderIdx !== -1) {
+        targetColIndex = matchedHeaderIdx;
+        startRow = 1;
+      } else if (firstRowCells.length > 1) {
+        const candidateIdx = firstRowCells.findIndex(
+          (cell) => /^[A-Za-z0-9-]{7,25}$/.test(cell) && !/^\d+$/.test(cell)
+        );
+        if (candidateIdx !== -1) {
+          targetColIndex = candidateIdx;
+        }
+      }
+
+      const extracted = rawRows
+        .slice(startRow)
+        .map((row) => {
+          const cells = splitCells(row);
+          return cells[targetColIndex] ?? cells[0] ?? '';
+        })
         .filter(Boolean)
         .join('\n');
-      handleInputChange(cleaned);
+
+      handleInputChange(extracted);
     };
     reader.readAsText(file);
     e.target.value = '';
