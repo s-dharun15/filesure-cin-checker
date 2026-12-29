@@ -54,6 +54,7 @@ export const STATE_CODES: Record<string, string> = {
   LD: 'Lakshadweep',
   MP: 'Madhya Pradesh',
   MH: 'Maharashtra',
+  PN: 'Maharashtra (Pune ROC)',
   MN: 'Manipur',
   ML: 'Meghalaya',
   MZ: 'Mizoram',
@@ -67,6 +68,7 @@ export const STATE_CODES: Record<string, string> = {
   TN: 'Tamil Nadu',
   TG: 'Telangana',
   TS: 'Telangana',
+  TZ: 'Telangana',
   TR: 'Tripura',
   UP: 'Uttar Pradesh',
   UK: 'Uttarakhand',
@@ -78,8 +80,7 @@ export const STATE_CODES: Record<string, string> = {
 export const COMPANY_TYPES: Record<string, string> = {
   PLC: 'Public Limited Company',
   PTC: 'Private Limited Company',
-    OPC: 'One Person Company',
-
+  OPC: 'One Person Company',
   GOI: 'Government of India Company',
   SGC: 'State Government Company',
   NPL: 'Section 8 / Not-for-Profit Company',
@@ -312,6 +313,15 @@ export function parseSingleIdentifier(rawLine: string, lineNumber: number): Pars
     };
   }
 
+  if (listingCode === 'L' && companyTypeCode === 'PTC') {
+    return {
+      ...baseDetails,
+      isValid: false,
+      errorField: 'CompanyType',
+      errorReason: `Invalid entity combination: a Private Limited Company ('PTC') cannot have Listed status ('L') under Indian corporate law.`,
+    };
+  }
+
   if (!/^\d{6}$/.test(registrationNumber)) {
     return {
       ...baseDetails,
@@ -320,8 +330,7 @@ export function parseSingleIdentifier(rawLine: string, lineNumber: number): Pars
       errorReason: `Invalid ROC registration number '${registrationNumber}' (last 6 characters) — must be 6 numeric digits.`,
     };
   }
-
-  return {
+    return {
     ...baseDetails,
     isValid: true,
   };
@@ -330,12 +339,12 @@ export function parseSingleIdentifier(rawLine: string, lineNumber: number): Pars
 export function parseBatchInput(rawText: string): ParsedIdentifier[] {
   const lines = rawText.split(/\r?\n/);
   const results: ParsedIdentifier[] = [];
-  const seenLines = new Map();
+  const seenLines = new Map<string, number>();
 
   lines.forEach((line, idx) => {
     if (!line.trim()) return;
     const lineNumber = idx + 1;
-        const parsed = parseSingleIdentifier(line, lineNumber);
+    const parsed = parseSingleIdentifier(line, lineNumber);
 
     const firstSeenLine = seenLines.get(parsed.normalized);
     if (firstSeenLine !== undefined) {
@@ -353,12 +362,15 @@ export function parseBatchInput(rawText: string): ParsedIdentifier[] {
 export const SAMPLE_BATCH_INPUT = [
   'U72900MH2019PLC318755',
   'L17110MH1973PLC019786',
+  'U72200PN2018PTC175432',
   'AAA-1234',
   'U74999DL2021OPC401234',
   'u65999ka2018ptc112233',
-  'U72200TG2015GOI098765',
+  'U72200TZ2015GOI098765',
+  'L72900MH2020PTC318755',
   'L71100XY1973PLC019786',
   'U72900MH2099PTC318755',
   'U72900MH2019PLC31875',
 ].join('\n');
+
 

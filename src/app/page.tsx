@@ -375,14 +375,6 @@ export default function CinCheckerPage() {
             <p className="mt-1.5 text-sm text-slate-500 max-w-md mx-auto">
               Results appear automatically as you paste. Every valid number is decoded into entity type, listing status, ROC state, incorporation year, and category—while invalid entries show the exact reason they failed.
             </p>
-            <button
-              type="button"
-              onClick={handleLoadSample}
-              className="mt-5 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium bg-violet-50 text-violet-800 border border-violet-200 hover:bg-violet-100 transition cursor-pointer"
-            >
-              <Sparkles className="w-4 h-4" />
-              Load sample mix (valid, LLPIN, lowercase &amp; invalid cases)
-            </button>
           </section>
         ) : (
           <section className="space-y-4">
@@ -538,7 +530,7 @@ export default function CinCheckerPage() {
             {/* Honest, Brand-Aligned Footer */}
       <footer className="border-t border-slate-200 bg-white py-5 mt-12">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-          <p>Concept tool built for the FileSure hiring brief</p>
+          <p>CIN &amp; LLPIN Corporate Registry Validator — Built by Dharun S</p>
           <p>Validates MCA 21-character CIN &amp; 7-character LLPIN structures</p>
         </div>
       </footer>
